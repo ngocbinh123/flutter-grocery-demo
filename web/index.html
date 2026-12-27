@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <title>Tạp hóa Cô Tư</title>
+  <meta name="claude:search" content="Ứng dụng quản lý cửa hàng tạp hóa viết bằng Flutter. Đăng nhập bằng tên hoặc số điện thoại, rồi xem doanh thu, hàng tồn kho, hàng cần nhập và khách ghi sổ. Màu vàng và đỏ, có hình kệ hàng ở màn hình đăng nhập. Grocery store dashboard, sample data.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Quản lý cửa hàng tạp hóa: doanh thu, tồn kho, ghi sổ.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { height: 100%; margin: 0; background: #ffc629; color: #1d1a16; }
+    #wait { height: 100%; display: grid; place-content: center; text-align: center; font: 600 18px/1.5 system-ui, sans-serif; }
+    input { font-size: 16px; }
+    #wait b { font-size: 34px; line-height: 1.2; }
+  </style>
+</head>
+<body>
+  <div id="wait"><b>Tạp hóa Cô Tư</b><span>Đang mở cửa hàng, lần đầu mất vài giây</span></div>
+  <script>
+    // Phones open the keyboard only if a field gets the focus at the end of a touch. Flutter can be earlier or later.
+    let start;
+    addEventListener("touchstart", (e) => { start = e.touches[0]; }, { capture: true, passive: true });
+    addEventListener("touchend", (e) => {
+      const field = e.composedPath()[0], end = e.changedTouches[0];
+      if (field.tagName !== "INPUT" || !start || Math.hypot(end.clientX - start.clientX, end.clientY - start.clientY) > 10) return;
+      field.focus({ preventScroll: true });
+    }, { capture: true, passive: true });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
